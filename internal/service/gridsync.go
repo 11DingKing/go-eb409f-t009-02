@@ -10,7 +10,10 @@ import (
 // completed black start (or a standalone restoration).
 func (d *Dispatch) InitiateGridSync(blackStartID string, th domain.SyncThresholds) (*domain.GridSync, error) {
 	if blackStartID != "" {
-		bs, _ := d.Store.BlackStart(blackStartID)
+		bs, err := d.Store.BlackStart(blackStartID)
+		if err != nil {
+			return nil, fmt.Errorf("grid sync black start %s: %w", blackStartID, err)
+		}
 		if bs.State != domain.BlackStartCompleted {
 			return nil, fmt.Errorf("grid sync requires a completed black start, got %s", bs.State)
 		}
